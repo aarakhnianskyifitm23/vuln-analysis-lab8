@@ -1,0 +1,3 @@
+# Профіль перевірки Bandit: усі стандартні тести, службові каталоги виключено
+exclude_dirs: ['venv', '.venv', 'logs', 'dynamic', 'files']
+skips: []

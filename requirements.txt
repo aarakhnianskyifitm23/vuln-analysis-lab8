@@ -1,0 +1,2 @@
+bandit>=1.7
+pylint>=3.0
