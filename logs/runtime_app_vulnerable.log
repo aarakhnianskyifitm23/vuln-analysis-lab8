@@ -1,0 +1,18 @@
+22:25:42 [START] монітор підключено до app_vulnerable.py
+22:25:42 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_usage__,__dataclass_d
+22:25:42 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_prompt__,__dataclass_
+22:25:42 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_type__,__dataclass_df
+22:25:42 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_passed__,__dataclass_
+22:25:42 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_argparse__,__dataclas
+22:25:50 [DYNAMIC-CODE] compile рядка: 2+3*4
+22:25:50 [PROCESS] запуск процесу: ['/bin/sh', '-c', 'ping -c 1 -W 1 127.0.0.1']
+22:25:50 [PROCESS] запуск процесу: ['/bin/sh', '-c', 'ping -c 1 -W 1 127.0.0.1; id']
+22:25:50 [PATH] open зі шляхом, що містить '..': /home/ubuntu/vuln-analysis-lab8/files/../secret.txt
+22:25:50 [DESERIALIZE] pickle завантажує клас posix.system
+22:25:50 [PROCESS] os.system: b'echo PWNED > /tmp/lab8_pwned.txt'
+22:25:50 [DYNAMIC-CODE] compile рядка: __import__('os').popen('id').read()
+22:25:50 [PROCESS] запуск процесу: ['/bin/sh', '-c', 'id']
+22:26:39 [PROCESS] запуск процесу: ['/bin/sh', '-c', 'ping -c 1 -W 1 127.0.0.1; id']
+22:26:48 [PATH] open зі шляхом, що містить '..': /home/ubuntu/vuln-analysis-lab8/files/../secret.txt
+22:26:55 [DYNAMIC-CODE] compile рядка: __import__('os').popen('id').read()
+22:26:55 [PROCESS] запуск процесу: ['/bin/sh', '-c', 'id']

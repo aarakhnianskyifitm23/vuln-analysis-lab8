@@ -1,0 +1,172 @@
+Run started:2026-12-03 22:24:36.047088+00:00
+
+Test results:
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: ./app_vulnerable.py:7:0
+6	import os
+7	import pickle
+8	import random
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./app_vulnerable.py:10:0
+9	import sqlite3
+10	import subprocess
+11	import tempfile
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'admin123'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./app_vulnerable.py:19:17
+18	LOG_FILE = os.path.join(BASE, "logs", "server_before.log")
+19	ADMIN_PASSWORD = "admin123"          # жорстко закодований пароль
+20	SECRET_KEY = "key-2026-hardcoded"    # жорстко закодований ключ
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'key-2026-hardcoded'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./app_vulnerable.py:20:13
+19	ADMIN_PASSWORD = "admin123"          # жорстко закодований пароль
+20	SECRET_KEY = "key-2026-hardcoded"    # жорстко закодований ключ
+21	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: ./app_vulnerable.py:24:62
+23	db.execute("CREATE TABLE users (username TEXT, pwd TEXT, role TEXT)")
+24	db.execute("INSERT INTO users VALUES ('admin', ?, 'admin')", (hashlib.md5(ADMIN_PASSWORD.encode()).hexdigest(),))
+25	db.execute("INSERT INTO users VALUES ('alice', ?, 'user')", (hashlib.md5(b"alice-pass").hexdigest(),))
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: ./app_vulnerable.py:25:61
+24	db.execute("INSERT INTO users VALUES ('admin', ?, 'admin')", (hashlib.md5(ADMIN_PASSWORD.encode()).hexdigest(),))
+25	db.execute("INSERT INTO users VALUES ('alice', ?, 'user')", (hashlib.md5(b"alice-pass").hexdigest(),))
+26	db.commit()
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: ./app_vulnerable.py:30:15
+29	def check_login(username, password):
+30	    pwd_hash = hashlib.md5(password.encode()).hexdigest()
+31	    query = "SELECT username, role FROM users WHERE username = '" + username + "' AND pwd = '" + pwd_hash + "'"
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app_vulnerable.py:31:12
+30	    pwd_hash = hashlib.md5(password.encode()).hexdigest()
+31	    query = "SELECT username, role FROM users WHERE username = '" + username + "' AND pwd = '" + pwd_hash + "'"
+32	    try:
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./app_vulnerable.py:40:19
+39	def make_token():
+40	    return "".join(random.choice("0123456789abcdef") for _ in range(16))
+41	
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: ./app_vulnerable.py:66:22
+65	            elif url.path == "/ping":
+66	                out = subprocess.run("ping -c 1 -W 1 " + q.get("host", ""), shell=True,
+67	                                     capture_output=True, text=True)
+68	                self.reply(200, out.stdout + out.stderr)
+
+--------------------------------------------------
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval
+   Location: ./app_vulnerable.py:73:36
+72	            elif url.path == "/calc":
+73	                self.reply(200, str(eval(q.get("expr", "0"))))
+74	            elif url.path == "/report":
+
+--------------------------------------------------
+>> Issue: [B306:blacklist] Use of insecure and deprecated function (mktemp).
+   Severity: Medium   Confidence: High
+   CWE: CWE-377 (https://cwe.mitre.org/data/definitions/377.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b306-mktemp-q
+   Location: ./app_vulnerable.py:75:23
+74	            elif url.path == "/report":
+75	                path = tempfile.mktemp(suffix=".txt")
+76	                with open(path, "w", encoding="utf-8") as f:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./app_vulnerable.py:80:16
+79	            elif url.path == "/admin":
+80	                assert q.get("role") == "admin"
+81	                self.reply(200, "admin panel: SECRET_KEY=" + SECRET_KEY)
+
+--------------------------------------------------
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+   Severity: Medium   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle
+   Location: ./app_vulnerable.py:93:22
+92	            if url.path == "/import":
+93	                obj = pickle.loads(base64.b64decode(body))
+94	                self.reply(200, "imported: " + repr(obj))
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: ./app_vulnerable.py:108:16
+107	    print(f"Vulnerable service on 0.0.0.0:{args.port}")
+108	    HTTPServer(("0.0.0.0", args.port), Handler).serve_forever()
+109	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 97
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 6
+		Medium: 5
+		High: 4
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 3
+		High: 11
+Files skipped (0):

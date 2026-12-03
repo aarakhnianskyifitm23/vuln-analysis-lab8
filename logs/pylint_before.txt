@@ -1,0 +1,12 @@
+************* Module app_vulnerable
+app_vulnerable.py:52:4: W0221: Number of parameters was 3 in 'BaseHTTPRequestHandler.log_message' and is now 3 in overriding 'Handler.log_message' method (arguments-differ)
+app_vulnerable.py:55:4: C0103: Method name "do_GET" doesn't conform to snake_case naming style (invalid-name)
+app_vulnerable.py:84:15: W0718: Catching too general exception Exception (broad-exception-caught)
+app_vulnerable.py:66:22: W1510: 'subprocess.run' used without explicitly defining the value for 'check'. (subprocess-run-check)
+app_vulnerable.py:73:36: W0123: Use of eval (eval-used)
+app_vulnerable.py:87:4: C0103: Method name "do_POST" doesn't conform to snake_case naming style (invalid-name)
+app_vulnerable.py:97:15: W0718: Catching too general exception Exception (broad-exception-caught)
+
+-----------------------------------
+Your code has been rated at 9.24/10
+

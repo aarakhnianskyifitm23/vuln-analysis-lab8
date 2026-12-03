@@ -1,0 +1,16 @@
+== Штатна поведінка ==
+[OK] хибний пароль -> 401 Wrong username or password
+[OK] правильний пароль -> 200 Welcome, admin (role: admin)
+[OK] /calc 2+3*4 -> 200 14
+[OK] /notes welcome.txt -> 200 Welcome note: public content
+[OK] /ping 127.0.0.1 -> 200 ping виконано
+== Атаки ==
+[EXPLOITED] SQL-ін'єкція (/login): 200 Welcome, admin (role: admin)
+[EXPLOITED] Command injection (/ping): 200 у відповіді є вивід команди id
+[EXPLOITED] Path traversal (/notes): 200 TOP SECRET: db_password=SuperSecret123
+[EXPLOITED] Небезпечна десеріалізація (/import): 200, файл-маркер створено
+[EXPLOITED] eval() (/calc): 200 виконано довільний код Python
+[EXPLOITED] Обхід авторизації (/admin): 200 admin panel: SECRET_KEY=key-2026-hardcoded
+[EXPLOITED] Витік стеку помилки (/notes): 500 відповідь містить Traceback і шляхи файлів
+
+Підсумок: успішних атак 7 з 7; штатні перевірки усі пройдено

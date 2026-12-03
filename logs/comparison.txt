@@ -1,0 +1,26 @@
+Порівняння результатів Bandit
+============================================================
+Показник                                  До     Після
+Усього попереджень                        15         3
+Рівень HIGH                                4         0
+Рівень MEDIUM                              5         0
+Рівень LOW                                 6         3
+
+Коди тестів (кількість входжень):
+Код         До   Після  Опис
+B101         1       0  assert_used
+B104         1       0  hardcoded_bind_all_interfaces
+B105         2       0  hardcoded_password_string
+B301         1       0  blacklist
+B306         1       0  blacklist
+B307         1       0  blacklist
+B311         1       0  blacklist
+B324         3       0  hashlib
+B403         1       0  blacklist
+B404         1       1  blacklist
+B602         1       0  subprocess_popen_with_shell_equals_true
+B603         0       1  subprocess_without_shell_equals_true
+B607         0       1  start_process_with_partial_path
+B608         1       0  hardcoded_sql_expressions
+
+Усунуто попереджень: 12

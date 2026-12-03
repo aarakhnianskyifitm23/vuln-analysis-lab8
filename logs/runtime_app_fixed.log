@@ -1,0 +1,8 @@
+22:28:49 [START] монітор підключено до app_fixed.py
+22:28:49 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_usage__,__dataclass_d
+22:28:49 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_prompt__,__dataclass_
+22:28:49 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_type__,__dataclass_df
+22:28:49 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_passed__,__dataclass_
+22:28:49 [DYNAMIC-CODE] compile рядка: def __create_fn__(__dataclass_HAS_DEFAULT_FACTORY__,__dataclass_builtins_object__,__dataclass_dflt_argparse__,__dataclas
+22:28:58 [PROCESS] запуск процесу: ['ping', '-c', '1', '-W', '1', '127.0.0.1']
+22:30:03 [PROCESS] запуск процесу: ['ping', '-c', '1', '-W', '1', '127.0.0.1']

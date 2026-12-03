@@ -1,0 +1,11 @@
+************* Module app_fixed
+app_fixed.py:89:4: W0221: Number of parameters was 3 in 'BaseHTTPRequestHandler.log_message' and is now 3 in overriding 'Handler.log_message' method (arguments-differ)
+app_fixed.py:92:4: C0103: Method name "do_GET" doesn't conform to snake_case naming style (invalid-name)
+app_fixed.py:143:15: W0718: Catching too general exception Exception (broad-exception-caught)
+app_fixed.py:92:4: R0912: Too many branches (16/12) (too-many-branches)
+app_fixed.py:147:4: C0103: Method name "do_POST" doesn't conform to snake_case naming style (invalid-name)
+app_fixed.py:161:15: W0718: Catching too general exception Exception (broad-exception-caught)
+
+-----------------------------------
+Your code has been rated at 9.60/10
+

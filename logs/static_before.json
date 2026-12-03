@@ -1,0 +1,335 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-03T22:24:44Z",
+  "metrics": {
+    "./app_vulnerable.py": {
+      "CONFIDENCE.HIGH": 11,
+      "CONFIDENCE.LOW": 1,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 4,
+      "SEVERITY.LOW": 6,
+      "SEVERITY.MEDIUM": 5,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 97,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 11,
+      "CONFIDENCE.LOW": 1,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 4,
+      "SEVERITY.LOW": 6,
+      "SEVERITY.MEDIUM": 5,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 97,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "6 import os\n7 import pickle\n8 import random\n",
+      "col_offset": 0,
+      "end_col_offset": 13,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 502,
+        "link": "https://cwe.mitre.org/data/definitions/502.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with pickle module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle",
+      "test_id": "B403",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "9 import sqlite3\n10 import subprocess\n11 import tempfile\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 10,
+      "line_range": [
+        10
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "18 LOG_FILE = os.path.join(BASE, \"logs\", \"server_before.log\")\n19 ADMIN_PASSWORD = \"admin123\"          # \u0436\u043e\u0440\u0441\u0442\u043a\u043e \u0437\u0430\u043a\u043e\u0434\u043e\u0432\u0430\u043d\u0438\u0439 \u043f\u0430\u0440\u043e\u043b\u044c\n20 SECRET_KEY = \"key-2026-hardcoded\"    # \u0436\u043e\u0440\u0441\u0442\u043a\u043e \u0437\u0430\u043a\u043e\u0434\u043e\u0432\u0430\u043d\u0438\u0439 \u043a\u043b\u044e\u0447\n",
+      "col_offset": 17,
+      "end_col_offset": 27,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'admin123'",
+      "line_number": 19,
+      "line_range": [
+        19
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "19 ADMIN_PASSWORD = \"admin123\"          # \u0436\u043e\u0440\u0441\u0442\u043a\u043e \u0437\u0430\u043a\u043e\u0434\u043e\u0432\u0430\u043d\u0438\u0439 \u043f\u0430\u0440\u043e\u043b\u044c\n20 SECRET_KEY = \"key-2026-hardcoded\"    # \u0436\u043e\u0440\u0441\u0442\u043a\u043e \u0437\u0430\u043a\u043e\u0434\u043e\u0432\u0430\u043d\u0438\u0439 \u043a\u043b\u044e\u0447\n21 \n",
+      "col_offset": 13,
+      "end_col_offset": 33,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'key-2026-hardcoded'",
+      "line_number": 20,
+      "line_range": [
+        20
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "23 db.execute(\"CREATE TABLE users (username TEXT, pwd TEXT, role TEXT)\")\n24 db.execute(\"INSERT INTO users VALUES ('admin', ?, 'admin')\", (hashlib.md5(ADMIN_PASSWORD.encode()).hexdigest(),))\n25 db.execute(\"INSERT INTO users VALUES ('alice', ?, 'user')\", (hashlib.md5(b\"alice-pass\").hexdigest(),))\n",
+      "col_offset": 62,
+      "end_col_offset": 98,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "line_number": 24,
+      "line_range": [
+        24
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "24 db.execute(\"INSERT INTO users VALUES ('admin', ?, 'admin')\", (hashlib.md5(ADMIN_PASSWORD.encode()).hexdigest(),))\n25 db.execute(\"INSERT INTO users VALUES ('alice', ?, 'user')\", (hashlib.md5(b\"alice-pass\").hexdigest(),))\n26 db.commit()\n",
+      "col_offset": 61,
+      "end_col_offset": 87,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "line_number": 25,
+      "line_range": [
+        25
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "29 def check_login(username, password):\n30     pwd_hash = hashlib.md5(password.encode()).hexdigest()\n31     query = \"SELECT username, role FROM users WHERE username = '\" + username + \"' AND pwd = '\" + pwd_hash + \"'\"\n",
+      "col_offset": 15,
+      "end_col_offset": 45,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "line_number": 30,
+      "line_range": [
+        30
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "30     pwd_hash = hashlib.md5(password.encode()).hexdigest()\n31     query = \"SELECT username, role FROM users WHERE username = '\" + username + \"' AND pwd = '\" + pwd_hash + \"'\"\n32     try:\n",
+      "col_offset": 12,
+      "end_col_offset": 65,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 31,
+      "line_range": [
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "39 def make_token():\n40     return \"\".join(random.choice(\"0123456789abcdef\") for _ in range(16))\n41 \n",
+      "col_offset": 19,
+      "end_col_offset": 52,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 330,
+        "link": "https://cwe.mitre.org/data/definitions/330.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "line_number": 40,
+      "line_range": [
+        40
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random",
+      "test_id": "B311",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "65             elif url.path == \"/ping\":\n66                 out = subprocess.run(\"ping -c 1 -W 1 \" + q.get(\"host\", \"\"), shell=True,\n67                                      capture_output=True, text=True)\n68                 self.reply(200, out.stdout + out.stderr)\n",
+      "col_offset": 22,
+      "end_col_offset": 68,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "subprocess call with shell=True identified, security issue.",
+      "line_number": 66,
+      "line_range": [
+        66,
+        67
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+      "test_id": "B602",
+      "test_name": "subprocess_popen_with_shell_equals_true"
+    },
+    {
+      "code": "72             elif url.path == \"/calc\":\n73                 self.reply(200, str(eval(q.get(\"expr\", \"0\"))))\n74             elif url.path == \"/report\":\n",
+      "col_offset": 36,
+      "end_col_offset": 60,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+      "line_number": 73,
+      "line_range": [
+        73
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval",
+      "test_id": "B307",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "74             elif url.path == \"/report\":\n75                 path = tempfile.mktemp(suffix=\".txt\")\n76                 with open(path, \"w\", encoding=\"utf-8\") as f:\n",
+      "col_offset": 23,
+      "end_col_offset": 53,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Use of insecure and deprecated function (mktemp).",
+      "line_number": 75,
+      "line_range": [
+        75
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b306-mktemp-q",
+      "test_id": "B306",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "79             elif url.path == \"/admin\":\n80                 assert q.get(\"role\") == \"admin\"\n81                 self.reply(200, \"admin panel: SECRET_KEY=\" + SECRET_KEY)\n",
+      "col_offset": 16,
+      "end_col_offset": 47,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 80,
+      "line_range": [
+        80
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "92             if url.path == \"/import\":\n93                 obj = pickle.loads(base64.b64decode(body))\n94                 self.reply(200, \"imported: \" + repr(obj))\n",
+      "col_offset": 22,
+      "end_col_offset": 58,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 502,
+        "link": "https://cwe.mitre.org/data/definitions/502.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+      "line_number": 93,
+      "line_range": [
+        93
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle",
+      "test_id": "B301",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "107     print(f\"Vulnerable service on 0.0.0.0:{args.port}\")\n108     HTTPServer((\"0.0.0.0\", args.port), Handler).serve_forever()\n109 \n",
+      "col_offset": 16,
+      "end_col_offset": 25,
+      "filename": "./app_vulnerable.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 605,
+        "link": "https://cwe.mitre.org/data/definitions/605.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible binding to all interfaces.",
+      "line_number": 108,
+      "line_range": [
+        108
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html",
+      "test_id": "B104",
+      "test_name": "hardcoded_bind_all_interfaces"
+    }
+  ]
+}

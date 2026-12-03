@@ -1,0 +1,33 @@
+Lab 8 - static and dynamic vulnerability analysis
+Repo: https://github.com/aarakhnianskyifitm23/vuln-analysis-lab8.git
+Commit: fd60298 Add notes directory
+
+== Versions ==
+$ python3 --version
+Python 3.14.4
+$ pip list | grep -i -E "bandit|pylint"   (venv)
+bandit          1.9.4
+pylint          4.1.5
+
+== which ping ==
+/usr/bin/ping
+
+== Step 13, final line (app_vulnerable.py, port 8000) ==
+Підсумок: успішних атак 7 з 7; штатні перевірки усі пройдено
+
+== Step 30, final line (app_fixed.py, port 8001) ==
+Підсумок: успішних атак 0 з 7; штатні перевірки усі пройдено
+
+== Step 39, final line (compare_findings.py) ==
+Усунуто попереджень: 12
+
+== Notes ==
+- All steps 01-39 ran without errors; project code was not modified.
+- 02.png: pip install output is longer than the screen, so the typed command line scrolled
+  off the top; the screenshot shows the end of the install (Successfully installed ...).
+- 08.png: grep printed 15 issues (30 lines); the terminal holds 29 rows, so the first issue
+  (B403 import pickle, see logs/static_before.txt) scrolled off the top.
+- app_vulnerable.py listens on 0.0.0.0:8000; app_fixed.py listens on 127.0.0.1:8001 only.
+- ping is present, so /ping returned real ping output in both versions (16.png, 37.png).
+- Unphotographed commands kill %1 / pkill -f monitored_run each terminated job [1];
+  jobs was empty afterwards, no servers left running.

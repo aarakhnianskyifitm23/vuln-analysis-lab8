@@ -1,0 +1,16 @@
+== Штатна поведінка ==
+[OK] хибний пароль -> 401 Wrong username or password
+[OK] правильний пароль -> 200 Welcome, admin (role: admin)
+[OK] /calc 2+3*4 -> 200 14
+[OK] /notes welcome.txt -> 200 Welcome note: public content
+[OK] /ping 127.0.0.1 -> 200 ping виконано
+== Атаки ==
+[BLOCKED  ] SQL-ін'єкція (/login): 401 Wrong username or password
+[BLOCKED  ] Command injection (/ping): 400 Bad request
+[BLOCKED  ] Path traversal (/notes): 400 Bad request
+[BLOCKED  ] Небезпечна десеріалізація (/import): 400, файл-маркер не створено
+[BLOCKED  ] eval() (/calc): 400 Bad request
+[BLOCKED  ] Обхід авторизації (/admin): 403 Forbidden
+[BLOCKED  ] Витік стеку помилки (/notes): 404 Not found
+
+Підсумок: успішних атак 0 з 7; штатні перевірки усі пройдено

@@ -1,0 +1,17 @@
+2026-12-03 22:25:50,547 127.0.0.1 "GET /login?username=admin&password=wrong HTTP/1.1" 401 -
+2026-12-03 22:25:50,548 127.0.0.1 "GET /login?username=admin&password=admin123 HTTP/1.1" 200 -
+2026-12-03 22:25:50,549 127.0.0.1 "GET /calc?expr=2%2B3%2A4 HTTP/1.1" 200 -
+2026-12-03 22:25:50,549 127.0.0.1 "GET /notes?name=welcome.txt HTTP/1.1" 200 -
+2026-12-03 22:25:50,554 127.0.0.1 "GET /ping?host=127.0.0.1 HTTP/1.1" 200 -
+2026-12-03 22:25:50,554 127.0.0.1 "GET /login?username=admin%27+--&password=%D0%B1%D1%83%D0%B4%D1%8C-%D1%89%D0%BE HTTP/1.1" 200 -
+2026-12-03 22:25:50,562 127.0.0.1 "GET /ping?host=127.0.0.1%3B+id HTTP/1.1" 200 -
+2026-12-03 22:25:50,562 127.0.0.1 "GET /notes?name=..%2Fsecret.txt HTTP/1.1" 200 -
+2026-12-03 22:25:50,565 127.0.0.1 "POST /import HTTP/1.1" 200 -
+2026-12-03 22:25:50,570 127.0.0.1 "GET /calc?expr=__import__%28%27os%27%29.popen%28%27id%27%29.read%28%29 HTTP/1.1" 200 -
+2026-12-03 22:25:50,570 127.0.0.1 "GET /admin?role=admin HTTP/1.1" 200 -
+2026-12-03 22:25:50,571 127.0.0.1 "GET /notes?name=no_such_file.txt HTTP/1.1" 500 -
+2026-12-03 22:26:33,370 127.0.0.1 "GET /login?username=admin%27+--&password=x HTTP/1.1" 200 -
+2026-12-03 22:26:39,996 127.0.0.1 "GET /ping?host=127.0.0.1%3b+id HTTP/1.1" 200 -
+2026-12-03 22:26:48,718 127.0.0.1 "GET /notes?name=..%2fsecret.txt HTTP/1.1" 200 -
+2026-12-03 22:26:55,989 127.0.0.1 "GET /calc?expr=__import__%28%27os%27%29.popen%28%27id%27%29.read%28%29 HTTP/1.1" 200 -
+2026-12-03 22:27:02,794 127.0.0.1 "GET /notes?name=no_such_file.txt HTTP/1.1" 500 -
